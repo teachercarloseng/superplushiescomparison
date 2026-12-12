@@ -1,0 +1,749 @@
+/* Mode 2: Stitch-a-Sentence */
+    .stitch-area {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stitch-tray {
+      min-height: 68px;
+      background: var(--bg-cream);
+      border: 2.5px dashed var(--stitch-brown);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .stitch-tray-placeholder {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .stitch-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 4px;
+    }
+
+    .patch-tile {
+      font-family: var(--font-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: var(--lavender-soft);
+      border: 2px dashed var(--stitch-brown);
+      border-radius: 14px;
+      padding: 10px 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--stitch-brown);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .patch-tile.in-tray {
+      background: var(--gold-button);
+    }
+
+    .patch-tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .patch-tile:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    .stitch-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mode 3: Toy Shop Spelling */
+    .spelling-area {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spelling-input-row {
+      display: flex;
+      width: 100%;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .spelling-input {
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: var(--bg-cream);
+      border: 2.5px dashed var(--stitch-brown);
+      border-radius: 16px;
+      padding: 12px 18px;
+      min-width: 260px;
+      flex: 1;
+      text-align: center;
+      outline: none;
+    }
+
+    .spelling-input:focus {
+      background: var(--white-felt);
+      border-color: var(--lavender-deep);
+    }
+
+    .spelling-hint-box {
+      background: var(--peach-soft);
+      border: 2px dashed var(--stitch-brown);
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .spelling-hint-box.visible {
+      display: block;
+    }
+
+    .btn-action {
+      font-family: var(--font-main);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      border: 2.5px dashed var(--stitch-brown);
+      border-radius: 16px;
+      padding: 11px 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--stitch-brown);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-action:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-check { background: var(--mint-soft); }
+    .btn-undo  { background: var(--peach-soft); }
+    .btn-hint  { background: var(--blue-sky); }
+    .btn-next  { background: var(--gold-button); }
+
+    /* --- FEEDBACK BANNER --- */
+    .feedback-banner {
+      margin-top: 18px;
+      border: 2.5px dashed var(--stitch-brown);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .feedback-banner.visible {
+      display: flex;
+    }
+
+    .feedback-banner.success {
+      background: var(--mint-soft);
+    }
+
+    .feedback-banner.error {
+      background: var(--danger-soft);
+    }
+
+    .feedback-text {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .feedback-text strong {
+      display: block;
+      font-size: 1.08rem;
+      margin-bottom: 3px;
+    }
+
+    .feedback-text span {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* --- SUMMARY SCREEN --- */
+    .summary-card {
+      max-width: 660px;
+      margin: 12px auto;
+      text-align: center;
+      background: linear-gradient(160deg, var(--white-felt) 0%, var(--pink-cotton) 100%);
+    }
+
+    .summary-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+
+    .summary-stat-box {
+      background: var(--white-felt);
+      border: 2px dashed var(--stitch-brown);
+      border-radius: 18px;
+      padding: 12px 20px;
+      min-width: 135px;
+    }
+
+    .summary-stat-box .big-num {
+      font-size: 1.7rem;
+      font-weight: 900;
+      display: block;
+    }
+
+    /* --- MODALS (SHELF & RULEBOOK) --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 59, 59, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-cream);
+      border: 3px dashed var(--stitch-brown);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--stitch-brown);
+    }
+
+    .modal-header h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .shelf-speech {
+      background: var(--white-felt);
+      border: 2px dashed var(--stitch-brown);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.02rem;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+      gap: 12px;
+    }
+
+    .shelf-slot {
+      background: var(--white-felt);
+      border: 2px dashed var(--stitch-brown);
+      border-radius: 20px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .shelf-slot:hover {
+      transform: translateY(-3px);
+    }
+
+    .shelf-slot.locked {
+      background: #EFE7DE;
+      opacity: 0.72;
+    }
+
+    .shelf-slot.locked svg {
+      filter: brightness(0) opacity(0.25);
+    }
+
+    .shelf-slot.hopping {
+      animation: slotHop 0.45s ease;
+    }
+
+    @keyframes slotHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-12px) scale(1.08); }
+      70% { transform: translateY(-4px) scale(0.97); }
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .rule-card {
+      background: var(--white-felt);
+      border: 2px dashed var(--stitch-brown);
+      border-radius: 20px;
+      padding: 14px 16px;
+    }
+
+    .rule-card h3 {
+      font-size: 1.04rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-card p {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .rule-examples {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.5;
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    @media (max-width: 680px) {
+      .hero-banner h2 { font-size: 1.45rem; }
+      .sentence-display { font-size: 1.18rem; }
+      .plushie-contestant { min-width: 122px; padding: 8px 10px; }
+      .plushie-svg-box { width: 76px; height: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- TOP HEADER BAR -->
+  <header class="workshop-header">
+    <div class="brand-logo" onclick="goHome()" title="Back to Workshop Menu">
+      <div class="brand-icon">🧸</div>
+      <div class="brand-title">
+        <h1>The Cozy Plushie Workshop</h1>
+        <span>Comparatives &amp; Superlatives • Year 5</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="button-counter" title="Golden Buttons earned">
+        <span>🪙</span>
+        <span id="btn-count">0</span>
+        <span>Buttons</span>
+      </div>
+      <button class="btn-pill btn-shelf" onclick="openShelfModal()">
+        <span>🧸</span> My Plushie Shelf (<span id="unlocked-count">3</span>/17)
+      </button>
+      <button class="btn-pill btn-rules" onclick="openRulesModal()">
+        <span>🧵</span> Grammar Rulebook
+      </button>
+      <button class="btn-pill btn-sound" id="sound-toggle-btn" onclick="toggleSound()">
+        <span id="sound-icon">🔊</span> <span id="sound-label">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- SCREEN 1: HOME MENU -->
+    <section id="screen-home" class="screen active">
+      <div class="stitched-card hero-banner">
+        <span class="fabric-tag">Welcome, Master Toymaker!</span>
+        <h2>Stitch &amp; Compare Cute Plushie Friends!</h2>
+        <p>
+          Practice comparatives (<strong>bigger than</strong>, <strong>more beautiful than</strong>, <strong>better</strong>, <strong>worse</strong>)
+          and superlatives (<strong>the tallest</strong>, <strong>the most dangerous</strong>, <strong>the best</strong>, <strong>the worst</strong>)
+          to collect all 17 handmade animal plushies!
+        </p>
+        <div class="hero-parade" id="hero-parade"></div>
+      </div>
+
+      <div class="modes-grid">
+        <button class="mode-card mode-1" onclick="startMode('quiz')">
+          <div>
+            <div class="mode-icon-wrap">🏷️</div>
+            <h3 style="margin-top:10px;">1. Plushie Tag Quiz</h3>
+            <p>Look at the plushies on the table and choose the right comparative or superlative tag!</p>
+          </div>
+          <span class="mode-play-badge">▶ Play Quiz (10 Rounds)</span>
+        </button>
+
+        <button class="mode-card mode-2" onclick="startMode('stitch')">
+          <div>
+            <div class="mode-icon-wrap">🪡</div>
+            <h3 style="margin-top:10px;">2. Stitch-a-Sentence</h3>
+            <p>Sew fabric patches and spelling endings together in the exact right order!</p>
+          </div>
+          <span class="mode-play-badge">▶ Start Stitching (10 Rounds)</span>
+        </button>
+
+        <button class="mode-card mode-3" onclick="startMode('spelling')">
+          <div>
+            <div class="mode-icon-wrap">✍️</div>
+            <h3 style="margin-top:10px;">3. Toy Shop Spelling</h3>
+            <p>Type the exact comparative or superlative form on the plushie label—watch double letters!</p>
+          </div>
+          <span class="mode-play-badge">▶ Type Labels (10 Rounds)</span>
+        </button>
+
+        <button class="mode-card mode-4" onclick="startMode('rush')">
+          <div>
+            <div class="mode-icon-wrap">⚡</div>
+            <h3 style="margin-top:10px;">4. Plushie Claw Rush</h3>
+            <p>Fast 10-round mixed challenge with streak multipliers and extra irregular star rounds!</p>
+          </div>
+          <span class="mode-play-badge">▶ Enter Rush Mode!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAME ARENA -->
+    <section id="screen-game" class="screen">
+      <div class="arena-topbar">
+        <button class="btn-pill btn-home" onclick="goHome()">← Workshop Menu</button>
+        <div class="arena-stats">
+          <span class="stat-chip" id="mode-badge">Mode</span>
+          <span class="stat-chip">Round: <strong id="round-num">1</strong>/10</span>
+          <span class="stat-chip">Streak: <strong id="streak-num">0</strong> 🔥</span>
+        </div>
+        <div class="rush-timer-wrap" id="rush-timer-wrap">
+          <div class="rush-timer-fill" id="rush-timer-fill"></div>
+        </div>
+      </div>
+
+      <div class="stitched-card">
+        <div class="plushie-stage" id="plushie-stage"></div>
+
+        <div class="prompt-box">
+          <div class="prompt-meta">
+            <span class="fabric-tag">Adjective: <strong id="base-adj-label">heavy</strong></span>
+            <span class="grammar-cue-badge" id="grammar-cue-label">Compare 2 plushies</span>
+          </div>
+          <div class="sentence-display" id="sentence-display"></div>
+        </div>
+
+        <!-- Mode 1 UI -->
+        <div id="ui-quiz" class="quiz-options-grid" style="display:none;"></div>
+
+        <!-- Mode 2 UI -->
+        <div id="ui-stitch" class="stitch-area" style="display:none;">
+          <div class="stitch-tray" id="stitch-tray">
+            <span class="stitch-tray-placeholder">Click fabric patches below to stitch your answer...</span>
+          </div>
+          <div class="stitch-pool" id="stitch-pool"></div>
+          <div class="stitch-controls">
+            <button class="btn-action btn-undo" onclick="undoStitchTile()">↩ Undo Patch</button>
+            <button class="btn-action btn-check" id="btn-check-stitch" onclick="checkStitchAnswer()">🪡 Check Stitch!</button>
+          </div>
+        </div>
+
+        <!-- Mode 3 UI -->
+        <div id="ui-spelling" class="spelling-area" style="display:none;">
+          <div class="spelling-input-row">
+            <input type="text" id="spelling-input" class="spelling-input" placeholder="Type your answer here..." autocomplete="off" spellcheck="false" />
+            <button class="btn-action btn-check" id="btn-check-spelling" onclick="checkSpellingAnswer()">✔ Check Label</button>
+          </div>
+          <button class="btn-action btn-hint" onclick="toggleSpellingHint()">💡 Sewing Hint</button>
+          <div class="spelling-hint-box" id="spelling-hint-box"></div>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div class="feedback-banner" id="feedback-banner">
+          <div class="feedback-text">
+            <strong id="feedback-title">Great stitching!</strong>
+            <span id="feedback-msg"></span>
+          </div>
+          <button class="btn-action btn-next" id="btn-next-round" onclick="nextRound()">Next Plushie →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: SESSION SUMMARY -->
+    <section id="screen-summary" class="screen">
+      <div class="stitched-card summary-card">
+        <span class="fabric-tag">Workshop Shift Complete!</span>
+        <h2 style="font-size:1.85rem; margin-top:10px;">Wonderful Job, Toymaker! 🎉</h2>
+        <p style="font-weight:700; color:var(--text-muted); margin-top:6px;">
+          Every stitched tag brings new plushies to your cozy display shelf!
+        </p>
+        <div class="summary-stats">
+          <div class="summary-stat-box">
+            <span class="big-num" id="sum-score">8/10</span>
+            <span>Correct Tags</span>
+          </div>
+          <div class="summary-stat-box">
+            <span class="big-num" id="sum-buttons">+12 🪙</span>
+            <span>Buttons Earned</span>
+          </div>
+          <div class="summary-stat-box">
+            <span class="big-num" id="sum-unlocked">5/17</span>
+            <span>Plushies Unlocked</span>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn-action btn-check" onclick="replayCurrentMode()">🔄 Play Mode Again</button>
+          <button class="btn-action btn-hint" onclick="openShelfModal()">🧸 Visit Plushie Shelf</button>
+          <button class="btn-action btn-next" onclick="goHome()">🏠 Workshop Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: MY PLUSHIE SHELF -->
+  <div class="modal-backdrop" id="modal-shelf" onclick="closeModalOnBackdrop(event, 'modal-shelf')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🧸 My Plushie Shelf (<span id="modal-unlocked-count">3</span>/17)</h2>
+        <button class="btn-pill btn-home" onclick="closeModal('modal-shelf')">✕ Close</button>
+      </div>
+      <div class="shelf-speech" id="shelf-speech">
+        Click any unlocked plushie to hear its special comparative or superlative sentence! Earn 5 Golden Buttons to unlock the next friend!
+      </div>
+      <div class="shelf-grid" id="shelf-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: GRAMMAR RULEBOOK -->
+  <div class="modal-backdrop" id="modal-rules" onclick="closeModalOnBackdrop(event, 'modal-rules')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🧵 Sewing &amp; Grammar Rulebook</h2>
+        <button class="btn-pill btn-home" onclick="closeModal('modal-rules')">✕ Close</button>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-card" style="background:var(--pink-cotton);">
+          <h3>1. Short Adjectives (1 syllable)</h3>
+          <p>Add <strong>-er</strong> (+ <em>than</em>) or <strong>the -est</strong>.</p>
+          <div class="rule-examples">
+            tall → tall<strong>er</strong> / <strong>the</strong> tall<strong>est</strong><br/>
+            fast → fast<strong>er</strong> / <strong>the</strong> fast<strong>est</strong><br/>
+            long, short, slow, light, weak, strong, small, old, young, cold
+          </div>
+        </div>
+        <div class="rule-card" style="background:var(--blue-sky);">
+          <h3>2. Ending in -e</h3>
+          <p>Just add <strong>-r</strong> or <strong>the -st</strong>.</p>
+          <div class="rule-examples">
+            fierce → fierce<strong>r</strong> / <strong>the</strong> fierce<strong>st</strong><br/>
+            large → large<strong>r</strong> / <strong>the</strong> large<strong>st</strong><br/>
+            brave → brave<strong>r</strong> / <strong>the</strong> brave<strong>st</strong>
+          </div>
+        </div>
+        <div class="rule-card" style="background:var(--mint-soft);">
+          <h3>3. CVC (Double Consonant)</h3>
+          <p>Consonant + Vowel + Consonant → double the last letter!</p>
+          <div class="rule-examples">
+            big → bi<strong>gg</strong>er / <strong>the</strong> bi<strong>gg</strong>est<br/>
+            fat → fa<strong>tt</strong>er / <strong>the</strong> fa<strong>tt</strong>est<br/>
+            thin → thi<strong>nn</strong>er / <strong>the</strong> thi<strong>nn</strong>est<br/>
+            hot → ho<strong>tt</strong>er / <strong>the</strong> ho<strong>tt</strong>est
+          </div>
+        </div>
+        <div class="rule-card" style="background:var(--lavender-soft);">
+          <h3>4. Ending in Consonant + -y</h3>
+          <p>Change <strong>-y</strong> to <strong>-i</strong> + <strong>-er / -est</strong>.</p>
+          <div class="rule-examples">
+            heavy → heav<strong>ier</strong> / <strong>the</strong> heav<strong>iest</strong><br/>
+            friendly → friendl<strong>ier</strong> / <strong>the</strong> friendl<strong>iest</strong><br/>
+            sunny → sunn<strong>ier</strong> / <strong>the</strong> sunn<strong>iest</strong><br/>
+            rainy → rain<strong>ier</strong> / <strong>the</strong> rain<strong>iest</strong>
+          </div>
+        </div>
+        <div class="rule-card" style="background:var(--peach-soft);">
+          <h3>5. Long Adjectives (2+ syllables)</h3>
+          <p>Use <strong>more ... (than)</strong> or <strong>the most ...</strong></p>
+          <div class="rule-examples">
+            dangerous → <strong>more</strong> dangerous / <strong>the most</strong> dangerous<br/>
+            beautiful → <strong>more</strong> beautiful / <strong>the most</strong> beautiful<br/>
+            aggressive → <strong>more</strong> aggressive / <strong>the most</strong> aggressive
+          </div>
+        </div>
+        <div class="rule-card" style="background:#FFF3B0;">
+          <h3>6. Irregular Stars ⭐</h3>
+          <p>These two special words change completely!</p>
+          <div class="rule-examples">
+            good → <strong>better</strong> (than) → <strong>the best</strong><br/>
+            bad → <strong>worse</strong> (than) → <strong>the worst</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO FILES)
+       ===================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playTone(freq, type, duration, delay = 0, gainVal = 0.14) {
+        if (muted) return;
+        ensureCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      }
+
+      return {
+        click() {
+          playTone(520, 'triangle', 0.07, 0, 0.12);
+        },
+        correct() {
+          playTone(523.25, 'sine', 0.16, 0, 0.16);
+          playTone(659.25, 'sine', 0.16, 0.09, 0.16);
+          playTone(783.99, 'sine', 0.28, 0.18, 0.18);
+        },
+        wrong() {
+          playTone(260, 'triangle', 0.18, 0, 0.14);
+          playTone(215, 'triangle', 0.24, 0.12, 0.14);
+        },
+        unlock() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            playTone(f, 'triangle', 0.22, i * 0.09, 0.17);
+          });
+        },
+        hop() {
+          playTone(440, 'sine', 0.09, 0, 0.12);
+          playTone(660, 'sine', 0.12, 0.06, 0.12);
+        },
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        }
+      };
+    })();
+
+    /* =====================================================================
+       2. PASTEL CONFETTI & COTTON PARTICLE SYSTEM
+       ===================================================================== */
+    const ParticleFX = (() => {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const colors = ['#FFD6E0', '#CDE7F0', '#D4F0E0', '#E4D9FF', '#FFD166', '#F497B6'];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function burst(x = window.innerWidth / 2, y = window.innerHeight * 0.42, count = 34) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const speed = 3 + Math.random() * 6;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            shape: i % 3 === 0 ? 'heart' : (i % 3 === 1 ? 'star' : 'puff'),
+            alpha: 1,
+            rot: Math.random() * Math.PI
+          });
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(p => p.alpha > 0.02);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.16;
+          p.alpha -= 0.016;
+          p.rot += 0.05;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = '#6D5959';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          if (p.shape === 'puff') {
+            ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+          } else {
+            ctx.rect(-p.size / 2, -p.size / 2, p.size, p.size);
+          }
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+      return { burst };
+    })();
